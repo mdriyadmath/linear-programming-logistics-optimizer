@@ -20,6 +20,11 @@ $$\sum_{j=1}^{5} x_{ij} \le S_i \quad \forall i, \qquad \sum_{i=1}^{3} x_{ij} \g
 - **Minimum Daily Transport Cost (Capacities `[280, 260, 270]`):**
   - Mean demand (`555.39` units): **`$2,388.79`**
   - Peak demand (`807.00` units): **`$3,613.40`**
+
+## Methodology & Key Observations
+
+Missing demand entries (`NaN`) in the raw dataset (`Demand` column) were preserved for traceability and imputed into a separate `Demand_Clean` column using region-wise linear interpolation (`fillmissing` with `'linear'` and `'EndValues', 'nearest'`), ensuring smooth seasonal continuity without distorting day-to-day trends. To minimize transportation costs under warehouse capacity constraints, the model uses MATLAB's linear programming solver (`linprog`) for guaranteed global optimality, with a greedy minimum-cost fallback so the script remains runnable even in environments without the Optimization Toolbox. Comparing the two scenarios shows that meeting **Peak Demand** requires substantially higher total shipment volume and utilizes warehouse capacity much more tightly than **Mean Demand**, increasing daily transportation costs and shifting allocations toward higher-cost routes once cheaper warehouse capacities are exhausted.
+
 ## Results & Visualizations
 
 ![Monthly Demand Trend](results/demand_monthly_trend.png)
