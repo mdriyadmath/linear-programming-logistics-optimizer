@@ -20,3 +20,8 @@ $$\sum_{j=1}^{5} x_{ij} \le S_i \quad \forall i, \qquad \sum_{i=1}^{3} x_{ij} \g
 - **Minimum Daily Transport Cost (Capacities `[280, 260, 270]`):**
   - Mean demand (`555.39` units): **`$2,388.79`**
   - Peak demand (`807.00` units): **`$3,613.40`**
+## Results & Visualizations
+
+![Monthly Demand Trend](results/demand_monthly_trend.png)
+
+![Optimal Shipment Peak](results/optimal_shipment_peak.png)
