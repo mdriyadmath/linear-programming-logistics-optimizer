@@ -13,6 +13,7 @@ $$\sum_{j=1}^{5} x_{ij} \le S_i \quad \forall i, \qquad \sum_{i=1}^{3} x_{ij} \g
 ## Project Structure
 - `data/demand_data.csv` — Synthetic 365-day dataset across 5 regions (`R1`–`R5`) and 3 warehouses (`W1`–`W3`) with ~2% injected `NaN` values.
 - `src/01_demand_analysis.m` — Missing value interpolation, regional summary statistics, `results/cleaned_demand_data.csv`, and monthly demand trend (`results/demand_monthly_trend.png`).
+- > **Note on Data Cleaning:** In `results/cleaned_demand_data.csv`, the original `Demand` column is preserved with raw entries (including `NaN` values) for auditability, while the imputed values are stored in the `Demand_Clean` column using linear interpolation.
 - `src/02_optimize_logistics.m` — Linear programming solver (`linprog` with minimum-cost fallback) for mean and peak demand scenarios, outputting `results/optimization_summary.csv` and `results/optimal_shipment_peak.png`.
 
 ## Key Results (Baseline Dataset)
